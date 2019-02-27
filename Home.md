@@ -2,7 +2,7 @@ JSMS (the JSON MS/MS file format) is a proposed <a href="http://jsonlines.org/">
 
 ==Introduction==
 
-The MGF file format ([http://www.matrixscience.com/help/data_file_help.html Mascot Generic Format]) was introduced by Matrix Science Inc. in the 1990's are an alternative to the then widely-used DTA format. DTA files each contain data from a single LC-MS/MS scan, so an MS/MS run would result in many DTA files. MGF allowed for the inclusion of any number of scans into a single file, making it a simpler alternative for sending all of the data from an LC-MS/MS run across a network for analysis. Both DTA and MGF file formats resulted in simple, structured text ASCII files that could be easily read using a text editor.
+The MGF file format (<a href="http://www.matrixscience.com/help/data_file_help.html">Mascot Generic Format</a>) was introduced by Matrix Science Inc. in the 1990's are an alternative to the then widely-used DTA format. DTA files each contain data from a single LC-MS/MS scan, so an MS/MS run would result in many DTA files. MGF allowed for the inclusion of any number of scans into a single file, making it a simpler alternative for sending all of the data from an LC-MS/MS run across a network for analysis. Both DTA and MGF file formats resulted in simple, structured text ASCII files that could be easily read using a text editor.
 
 An example of a simple MGF file for a single MS/MS spectrum is shown here:
 
@@ -25,15 +25,15 @@ The purpose of JSMS is to modernize this format and introduce the benefits of us
 
 <u>JSMS is</u>:
 
-#UTF-8 compatible, by definition. There are no problems associated with using non-ASCII characters, which can be useful when recording scientific symbols or non-English information.
-#Easily extensible. Additional lines of JSON objects can be used to record application-specific information and additional keys can be added to each spectrum object, ''i.e.'', spectrum-specific data handling directives.
-#Easy to validate on-the-fly. JSMS files are required to contain a hash value that can be used to determine if the file has been correctly transmitted across a network, prior to use.
-#Easy to parse. Most programming languages provide simple mechanisms to unpack the data in a JSON object: no file-specific code is required.
+1. UTF-8 compatible, by definition. There are no problems associated with using non-ASCII characters, which can be useful when recording scientific symbols or non-English information.
+2. Easily extensible. Additional lines of JSON objects can be used to record application-specific information and additional keys can be added to each spectrum object, ''i.e.'', spectrum-specific data handling directives.
+3. Easy to validate on-the-fly. JSMS files are required to contain a hash value that can be used to determine if the file has been correctly transmitted across a network, prior to use.
+4. Easy to parse. Most programming languages provide simple mechanisms to unpack the data in a JSON object: no file-specific code is required.
 
 <u>JSMS is NOT</u>:
 
-#A replacement for existing XML file formats. mzXML and mzML are both commonly used to archive the MS/MS information from vendor-specific raw data files. Files in these formats serve as a source of information for the creation of a JSMS file.
-#An archival file format. JSMS is for rapid, simple-to-use data exchange between software APIs.
+1. A replacement for existing XML file formats. mzXML and mzML are both commonly used to archive the MS/MS information from vendor-specific raw data files. Files in these formats serve as a source of information for the creation of a JSMS file.
+2. An archival file format. JSMS is for rapid, simple-to-use data exchange between software APIs.
 
 ==Design==
 
@@ -63,7 +63,7 @@ In the following tables, a key can either be required (R) or optional (O). Both 
 
 Only a single key:value pair is required for this type of object. Only one "format" object can be present in a file. 
 
-<table cellpadding="3" cellspacing="3>
+<table cellpadding="3" cellspacing="3">
 <tr>
 <td>key name</td>
 <td>type</td>
@@ -72,7 +72,7 @@ Only a single key:value pair is required for this type of object. Only one "form
 <td>description</td>
 </tr>
 <tr>
-<td>"format"</td>
+<td>&quot;format&quot;</td>
 <td>string</td>
 <td>R</td>
 <td>"jsms v 1.0"</td>
@@ -84,117 +84,121 @@ Only a single key:value pair is required for this type of object. Only one "form
 
 This type of object contains the MS/MS data equivalent to an MGF spectrum: the information between the BEGIN IONS and END IONS lines. Any number of these objects may be present in a valid JSMS file.
 
-{| class="wikitable" style="margin: auto;"
-|-
-! style="height:14px; width:100px; text-align:center;" | key name
-! style="height:14px; width:60px; text-align:center;" | type
-! style="height:14px; width:40px; text-align:center;" | R/O
-! style="height:14px; width:100px; text-align:center;" | value
-! style="height:14px; width:400px; text-align:left;" | description
-|-
-| style="height:14px; width:100px; text-align:center;" | "lv"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | MS/MS level
-| style="height:14px; width:400px; text-align:left;" | MS/MS data = 2, MS/MS/MS = 3, MS/MS/MS/MS = 4, ''etc.''
-|-
-| style="height:14px; width:100px; text-align:center;" | "pm"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | PEPMASS
-| style="height:14px; width:400px; text-align:left;" | parent ion m/z
-|-
-| style="height:14px; width:100px; text-align:center;" | "pz"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | CHARGE
-| style="height:14px; width:400px; text-align:left;" | parent ion z
-|-
-| style="height:14px; width:100px; text-align:center;" | "pi"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | intensity
-| style="height:14px; width:400px; text-align:left;" | parent ion intensity for quantitation
-|-
-| style="height:14px; width:100px; text-align:center;" | "qs"
-| style="height:14px; width:60px; text-align:center;" | [float]
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | intensity
-| style="height:14px; width:400px; text-align:left;" | array of quantitation values
-|-
-| style="height:14px; width:100px; text-align:center;" | "ti"
-| style="height:14px; width:60px; text-align:center;" | string
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | TITLE
-| style="height:14px; width:400px; text-align:left;" | description of spectrum
-|-
-| style="height:14px; width:100px; text-align:center;" | "sc"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | scan number
-| style="height:14px; width:400px; text-align:left;" | the instrument's scan number for the spectrum
-|-
-| style="height:14px; width:100px; text-align:center;" | "rt"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | seconds
-| style="height:14px; width:400px; text-align:left;" | a chromatographic retention time
-|-
-| style="height:14px; width:100px; text-align:center;" | "np"
-| style="height:14px; width:60px; text-align:center;" | float
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | array dimension
-| style="height:14px; width:400px; text-align:left;" | the length of the "ms", "is" and "zs" arrays
-|-
-| style="height:14px; width:100px; text-align:center;" | "ms"
-| style="height:14px; width:60px; text-align:center;" | [float]
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | m/z
-| style="height:14px; width:400px; text-align:left;" | array of measured fragment ion m/z values
-|-
-| style="height:14px; width:100px; text-align:center;" | "is"
-| style="height:14px; width:60px; text-align:center;" | [float]
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | intensity
-| style="height:14px; width:400px; text-align:left;" | array of measured fragment ion intensity
-|-
-| style="height:14px; width:100px; text-align:center;" | "zs"
-| style="height:14px; width:60px; text-align:center;" | [float]
-| style="height:14px; width:40px; text-align:center;" | O
-| style="height:14px; width:100px; text-align:center;" | charge
-| style="height:14px; width:400px; text-align:left;" | array of measured fragment ion charges
-|}
+<table cellpadding="3" cellspacing="3">
+<tr>
+<td>key name</td>
+<td>type</td>
+<td>R/O</td>
+<td>value</td>
+<td>description</td>
+</tr>
+<tr>
+<td>"lv"</td>
+<td>float</td>
+<td>R</td>
+<td>MS/MS level</td>
+<td>MS/MS data = 2, MS/MS/MS = 3, MS/MS/MS/MS = 4</td>
+</tr><tr>
+<td>"pm"</td>
+<td>float</td>
+<td>R</td>
+<td>PEPMASS</td>
+<td>parent ion m/z</td>
+</tr><tr>
+<td>"pz"</td>
+<td>float</td>
+<td>O</td>
+<td>CHARGE</td>
+<td>parent ion z</td>
+</tr><tr>
+<td>"pi"</td>
+<td>float</td>
+<td>O</td>
+<td>intensity</td>
+<td>parent ion intensity for quantitation</td>
+</tr><tr>
+<td>"qs"</td>
+<td>[float]</td>
+<td>O</td>
+<td>intensity</td>
+<td>array of quantitation values</td>
+</tr><tr>
+<td>"ti"</td>
+<td>string</td>
+<td>O</td>
+<td>TITLE</td>
+<td>description of spectrum</td>
+</tr><tr>
+<td>"sc"</td>
+<td>float</td>
+<td>O</td>
+<td>scan number</td>
+<td>the instrument's scan number for the spectrum</td>
+</tr><tr>
+<td>"rt"</td>
+<td>float</td>
+<td>O</td>
+<td>seconds</td>
+<td>a chromatographic retention time</td>
+</tr><tr>
+<td>np"</td>
+<td>float</td>
+<td>R</td>
+<td>array dimension</td>
+<td>the length of the "ms", "is" and "zs" arrays</td>
+</tr><tr>
+<td>&quot;ms&quot;</td>
+<td>[float]</td>
+<td>R</td>
+<td>m/z</td>
+<td>array of measured fragment ion m/z values</td>
+</tr><tr>
+<td>"is"</td>
+<td>[float]</td>
+<td>R</td>
+<td>intensity</td>
+<td>array of measured fragment ion intensity</td>
+</tr><tr>
+<td>"zs"</td>
+<td>[float]</td>
+<td>O</td>
+<td>charge</td>
+<td>array of measured fragment ion charges</td>
+</tr>
+</table>
 
 ==="validation" object===
 
 This type of object contains overall file validation information. Only one of these objects may be present in a valid JSMS file.
 
-{| class="wikitable" style="margin: auto;"
-|-
-! style="height:14px; width:100px; text-align:center;" | key name
-! style="height:14px; width:60px; text-align:center;" | type
-! style="height:14px; width:40px; text-align:center;" | R/O
-! style="height:14px; width:100px; text-align:center;" | value
-! style="height:14px; width:400px; text-align:left;" | description
-|-
-| style="height:14px; width:100px; text-align:center;" | "validation"
-| style="height:14px; width:60px; text-align:center;" | string
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | hash type
-| style="height:14px; width:400px; text-align:left;" | currently only SHA-256
-|-
-| style="height:14px; width:100px; text-align:center;" | "value"
-| style="height:14px; width:60px; text-align:center;" | string
-| style="height:14px; width:40px; text-align:center;" | R
-| style="height:14px; width:100px; text-align:center;" | hash
-| style="height:14px; width:400px; text-align:left;" | hexadecimal representation of the file's hash
-|}
+<table cellpadding="3" cellspacing="3">
+<tr>
+<td>key name</td>
+<td>type</td>
+<td>R/O</td>
+<td>value</td>
+<td>description</td>
+</tr>
+<tr>
+<td>"validation"</td>
+<td>string</td>
+<td>R</td>
+<td>hash type</td>
+<td>currently only SHA-256</td>
+</tr><tr>
+<td>"value"</td>
+<td>string</td>
+<td>R</td>
+<td>hash</td>
+<td>hexadecimal representation of the file's hash</td>
+</tr>
+</table>
 
 The hash value for a file is calculated as follows:
 
-# the object containing the "validation" key is removed;
-# all whitespace between objects is removed; and
-# the SHA-256 hash value is calculated for the entire remaining string.
+1. the object containing the "validation" key is removed;
+2. all whitespace between objects is removed; and
+3. the SHA-256 hash value is calculated for the entire remaining string.
 
 ===Extensions===
 
@@ -204,42 +208,38 @@ Any number of additional key/value pairs may be added to any of the JSMS objects
 
 ==Demonstration code==
 
-An FTP site containing examples demonstrating how to create and validate JSMS files is located at [ftp://ftp.thegpm.org/projects/jsms ftp://ftp.thegpm.org/projects/jsms]. This folder contains software and demo files for the JSMS project. Small files are also host on [https://github.com/RonBeavis/JSMS GitHub]. All of the Python files (.py) are written in Python 3.
-
-Copyright © 2019 Ronald C. Beavis
-Licensed under Apache License, Version 2.0, January 2004
-Project information at https://wiki.thegpm.org/wiki/Jsms
+An FTP site containing examples demonstrating how to create and validate JSMS files is located at <a href="ftp://ftp.thegpm.org/projects/jsms">ftp://ftp.thegpm.org/projects/jsms</a>. This folder contains software and demo files for the JSMS project. Small files are also host on <a href="https://github.com/RonBeavis/JSMS">GitHub</a>. All of the Python files (.py) are written in Python 3.
 
 This folder contains software and demo files for the JSMS project. All of the Python files (.py)
 are written in Python 3.
 
-jsms_from_mgf.py - creates a JSMS formatted file from an MGF formatted file
-:	To use, type: 
+jsms_from_mgf.py - creates a JSMS formatted file from an MGF formatted file<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type: <br />
 	
-:	<code>>python jsms_from_mgf.py MGF_FILE_NAME JSMS_FILE_NAME</code>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_from_mgf.py MGF_FILE_NAME JSMS_FILE_NAME</code><br />
 	
-:	If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file<br />
 
-jsms_from_mzml.py - creates a JSMS formatted file from an mzML formatted file
-:	To use, type: 
+jsms_from_mzml.py - creates a JSMS formatted file from an mzML formatted file<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type: <br />
 	
-:	<code>>python jsms_from_mgf.py MZML_FILE_NAME JSMS_FILE_NAME</code>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_from_mgf.py MZML_FILE_NAME JSMS_FILE_NAME</code><br />
 	
-:	If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file<br />
 	
-jsms_validator.py - validates an existing JSMS formatted file
-:	To use, type:
+jsms_validator.py - validates an existing JSMS formatted file<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type:<br />
 
-:	<code>>python jsms_validator.py JSMS_FILE_NAME</code>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_validator.py JSMS_FILE_NAME</code><br />
 
-:	If the JSMS_FILE_NAME ends with ".gz", the file will be read as a gzip compressed file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the JSMS_FILE_NAME ends with ".gz", the file will be read as a gzip compressed file<br />
 
-jsms_min_parser.py - parses an existing JSMS formatted file
-:	To use, type:
+jsms_min_parser.py - parses an existing JSMS formatted file<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type:<br />
 
-:	<code>>python jsms_min_parser.py JSMS_FILE_NAME</code>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_min_parser.py JSMS_FILE_NAME</code><br />
 
-:	Reads a JSMS file into objects and lists the parent ion m/z values from the file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reads a JSMS file into objects and lists the parent ion m/z values from the file<br />
 
 little_test.mgf - a one spectrum MGF file for testing<br />
 msconvert_test.mgf - a multiple spectra MGF file for testing<br />
@@ -251,11 +251,11 @@ msconvert_test.mzml.jsms - msconvert_test.mgf converted to JSMS using jsms_from_
 
 ==Participation and contact information==
 
-If you are interested in helping with the development and use of JSMS, please contact the project coordinator [mailto:rbeavis@beavisinformatics.ca Ron Beavis].
+If you are interested in helping with the development and use of JSMS, please contact the project coordinator <a href="mailto:rbeavis@beavisinformatics.ca">Ron Beavis</a>.
 
 ==Date and Revision Level==
 
-This document was last revised on 2019-02-27T16:12:00Z.
+This document was last revised on 2019-02-27T19:02:00Z.
 
 The current JSMS version is "jsms 1.0".
 
