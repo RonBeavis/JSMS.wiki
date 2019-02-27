@@ -1,6 +1,6 @@
 JSMS (the JSON MS/MS file format) is a proposed <a href="http://jsonlines.org/">JSON Lines</a> format alternative to the commonly used MGF file format to exchange MS/MS information in proteomics. JSMS uses the widely supported <a href="https://www.json.org/">Java Script Object Notation</a> to simplify parsing of the MS/MS information. It also provides for straightforward extensions of the file format without requiring changes in parsers that are only interested in the data.
 
-==Introduction==
+# Introduction
 
 The MGF file format (<a href="http://www.matrixscience.com/help/data_file_help.html">Mascot Generic Format</a>) was introduced by Matrix Science Inc. in the 1990's are an alternative to the then widely-used DTA format. DTA files each contain data from a single LC-MS/MS scan, so an MS/MS run would result in many DTA files. MGF allowed for the inclusion of any number of scans into a single file, making it a simpler alternative for sending all of the data from an LC-MS/MS run across a network for analysis. Both DTA and MGF file formats resulted in simple, structured text ASCII files that could be easily read using a text editor.
 
@@ -19,7 +19,7 @@ END IONS</pre>
 
 The simplicity of this format has led to its widespread use in proteomics informatics projects.
 
-==Purpose==
+# Purpose
 
 The purpose of JSMS is to modernize this format and introduce the benefits of using [https://dzone.com/articles/why-you-cloud-be-using-json-vs-xml JSON] for simplified parser and generator development. Extending the language is a simple matter of either adding application-specific objects or additional keys to the three types of JSMS-specific objects, taking care not to redefine or reuse the language's reserved key names.
 
@@ -35,7 +35,7 @@ The purpose of JSMS is to modernize this format and introduce the benefits of us
 1. A replacement for existing XML file formats. mzXML and mzML are both commonly used to archive the MS/MS information from vendor-specific raw data files. Files in these formats serve as a source of information for the creation of a JSMS file.
 2. An archival file format. JSMS is for rapid, simple-to-use data exchange between software APIs.
 
-==Design==
+# Design
 
 A JSMS example that records the information present in the MGF presented above is shown below. It contains the three types of objects defined in JSMS:
 1. object containing the key "format" (one per file);
@@ -59,7 +59,7 @@ The '''type''' column values in the tables below have the following meanings:
 
 In the following tables, a key can either be required (R) or optional (O). Both types of keys are reserved for use by JSMS only: extensions to the language may not use those keys for any purpose.
 
-==="format" object===
+## "format" object
 
 Only a single key:value pair is required for this type of object. Only one "format" object can be present in a file. 
 
@@ -80,7 +80,7 @@ Only a single key:value pair is required for this type of object. Only one "form
 </tr>
 </table>
 
-==="lv" object===
+## "lv" object
 
 This type of object contains the MS/MS data equivalent to an MGF spectrum: the information between the BEGIN IONS and END IONS lines. Any number of these objects may be present in a valid JSMS file.
 
@@ -167,7 +167,7 @@ This type of object contains the MS/MS data equivalent to an MGF spectrum: the i
 </tr>
 </table>
 
-==="validation" object===
+## "validation" object
 
 This type of object contains overall file validation information. Only one of these objects may be present in a valid JSMS file.
 
@@ -200,13 +200,13 @@ The hash value for a file is calculated as follows:
 2. all whitespace between objects is removed; and
 3. the SHA-256 hash value is calculated for the entire remaining string.
 
-===Extensions===
+## Extensions
 
 Any number of other objects can be added to a JSMS file, so long as they conform to the JSON Lines idea (one line per complete JSON object) and they do not use the keys used by JSMS. These new objects must be included in the hash value calculation.
 
 Any number of additional key/value pairs may be added to any of the JSMS objects described above, so long as the final objects result a in valid JSON Lines format.
 
-==Demonstration code==
+# Demonstration code
 
 An FTP site containing examples demonstrating how to create and validate JSMS files is located at <a href="ftp://ftp.thegpm.org/projects/jsms">ftp://ftp.thegpm.org/projects/jsms</a>. This folder contains software and demo files for the JSMS project. Small files are also host on <a href="https://github.com/RonBeavis/JSMS">GitHub</a>. All of the Python files (.py) are written in Python 3.
 
@@ -249,11 +249,11 @@ little_test.mgf.jsms - little_test.mgf converted to JSMS using jsms_from_mgf.py<
 msconvert_test.mgf.jsms - msconvert_test.mgf converted to JSMS using jsms_from_mgf.py<br />
 msconvert_test.mzml.jsms - msconvert_test.mgf converted to JSMS using jsms_from_mzml.py
 
-==Participation and contact information==
+# Participation and contact information
 
 If you are interested in helping with the development and use of JSMS, please contact the project coordinator <a href="mailto:rbeavis@beavisinformatics.ca">Ron Beavis</a>.
 
-==Date and Revision Level==
+# Date and Revision Level
 
 This document was last revised on 2019-02-27T19:02:00Z.
 
