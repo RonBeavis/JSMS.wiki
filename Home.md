@@ -223,10 +223,17 @@ jsms_from_mgf.py - creates a JSMS formatted file from an MGF formatted file<br /
 jsms_from_mzml.py - creates a JSMS formatted file from an mzML formatted file<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type: <br />
 	
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_from_mgf.py MZML_FILE_NAME JSMS_FILE_NAME</code><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_from_mzml.py MZML_FILE_NAME JSMS_FILE_NAME</code><br />
 	
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file<br />
+
+jsms_from_bioml.py - creates a JSMS formatted file from a BIOML formatted file (X! Tandem's default output)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type: <br />
 	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>>python jsms_from_bioml.py BIOML_FILE_NAME JSMS_FILE_NAME</code><br />
+	
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If the JSMS_FILE_NAME ends with ".gz", a gzip compressed file will be output, otherwise a plain text file<br />
+
 jsms_validator.py - validates an existing JSMS formatted file<br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To use, type:<br />
 
