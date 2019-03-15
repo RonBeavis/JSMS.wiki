@@ -262,7 +262,7 @@ If you are interested in helping with the development and use of JSMS, please co
 
 # Date and Revision Level
 
-This document was last revised on 2019-02-27T19:02:00Z.
+This document was last revised on 2019-03-14T17:12:00Z.
 
 The current JSMS version is "jsms 1.0".
 
