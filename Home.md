@@ -26,7 +26,7 @@ The purpose of JSMS is to modernize this format and introduce the benefits of us
 <u>JSMS is</u>:
 
 1. UTF-8 compatible, by definition. There are no problems associated with using non-ASCII characters, which can be useful when recording scientific symbols or non-English information.
-2. Easily extensible. Additional lines of JSON objects can be used to record application-specific information and additional keys can be added to each spectrum object, ''i.e.'', spectrum-specific data handling directives.
+2. Easily extensible. Additional lines of JSON objects can be used to record application-specific information and additional keys can be added to each spectrum object, _i.e._, spectrum-specific data handling directives.
 3. Easy to validate on-the-fly. JSMS files are required to contain a hash value that can be used to determine if the file has been correctly transmitted across a network, prior to use.
 4. Easy to parse. Most programming languages provide simple mechanisms to unpack the data in a JSON object: no file-specific code is required.
 
