@@ -21,7 +21,7 @@ The simplicity of this format has led to its widespread use in proteomics inform
 
 # Purpose
 
-The purpose of JSMS is to modernize this format and introduce the benefits of using [https://dzone.com/articles/why-you-cloud-be-using-json-vs-xml JSON] for simplified parser and generator development. Extending the language is a simple matter of either adding application-specific objects or additional keys to the three types of JSMS-specific objects, taking care not to redefine or reuse the language's reserved key names.
+The purpose of JSMS is to modernize this format and introduce the benefits of using <a href="https://dzone.com/articles/why-you-cloud-be-using-json-vs-xml/"> JSON</a> for simplified parser and generator development. Extending the language is a simple matter of either adding application-specific objects or additional keys to the three types of JSMS-specific objects, taking care not to redefine or reuse the language's reserved key names.
 
 <u>JSMS is</u>:
 
